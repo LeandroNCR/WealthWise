@@ -1,0 +1,147 @@
+@use '@angular/material' as mat;
+@use './styles/theme' as theme; // Use schema from _theme.scss
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@include mat.core();
+
+// Apply the light theme by default (includes all styles: base, color, typography, density)
+@include theme.apply-theme(theme.$light-theme);
+
+// Apply the dark theme colors only (avoids duplicate density styles)
+.dark-theme {
+    @include theme.apply-theme-colors(theme.$dark-theme);
+    background-color: #121212; // Ensure global background is dark
+    color: white;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+// Fix for Tailwind CSS base reset conflicting with Angular Material form fields
+// Tailwind adds border to all elements, which breaks the notched outline in mat-form-field
+.mdc-notched-outline__notch {
+    border-right: none !important;
+}
+
+// Utility classes for visual polish
+.hover-card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1) !important;
+    }
+}
+
+// Responsive chart container
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+
+    @media (max-width: 768px) {
+        height: 280px;
+    }
+}
+
+// Light theme styles for PDF export clone
+.light-theme-pdf {
+    background: #ffffff !important;
+    color: #333333 !important;
+
+    * {
+        color: #333333 !important;
+    }
+
+    mat-card,
+    .mat-mdc-card {
+        background: #ffffff !important;
+        color: #333333 !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .bg-green-50 {
+        background-color: rgb(240 253 244) !important;
+    }
+
+    .bg-red-50 {
+        background-color: rgb(254 242 242) !important;
+    }
+
+    .bg-blue-50 {
+        background-color: rgb(239 246 255) !important;
+    }
+
+    .bg-purple-50 {
+        background-color: rgb(250 245 255) !important;
+    }
+
+    .text-gray-500 {
+        color: rgb(107 114 128) !important;
+    }
+
+    .text-green-700 {
+        color: rgb(21 128 61) !important;
+    }
+
+    .text-red-700 {
+        color: rgb(185 28 28) !important;
+    }
+
+    .text-blue-700 {
+        color: rgb(29 78 216) !important;
+    }
+
+    .text-purple-700 {
+        color: rgb(126 34 206) !important;
+    }
+}
+
+// Responsive dialog styling
+.responsive-dialog {
+    .mat-mdc-dialog-container {
+        max-width: 95vw !important;
+
+        @media (max-width: 480px) {
+            padding: 16px !important;
+        }
+    }
+}
+
+// Responsive visibility utilities (supplement Tailwind in component SCSS)
+.hide-on-mobile {
+    @media (max-width: 768px) {
+        display: none !important;
+    }
+}
+
+.show-on-mobile {
+    display: none !important;
+
+    @media (max-width: 768px) {
+        display: block !important;
+    }
+}
+
+// Ensure flex-1 items take full width on mobile in dialogs (below Tailwind sm: 640px)
+@media (max-width: 639px) {
+    .mat-mdc-dialog-content .flex-1 {
+        width: 100%;
+        flex: none;
+        min-width: 0;
+    }
+}
+
+// Ensure mat-form-fields take full width in dialogs
+.mat-mdc-dialog-content mat-form-field {
+    width: 100%;
+}

@@ -1,0 +1,13 @@
+:host {
+    display: block;
+    min-width: min(400px, 90vw);
+    width: 100%;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+textarea {
+    resize: none;
+}

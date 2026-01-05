@@ -1,0 +1,105 @@
+<h2 mat-dialog-title>{{ isEditMode ? ('TRANSACTIONS.EDIT' | translate) : ('TRANSACTIONS.NEW' | translate) }}</h2>
+
+<mat-dialog-content>
+    <form [formGroup]="form" class="flex flex-col gap-4 py-2">
+
+        <!-- Row 1: Type & Amount -->
+        <div class="flex flex-col sm:flex-row gap-4">
+            <mat-form-field appearance="outline" class="flex-1">
+                <mat-label>{{ 'COMMON.LABELS.TYPE' | translate }}</mat-label>
+                <mat-select formControlName="type">
+                    <mat-option value="Expense">{{ 'COMMON.TYPES.EXPENSE' | translate }}</mat-option>
+                    <mat-option value="Income">{{ 'COMMON.TYPES.INCOME' | translate }}</mat-option>
+                    <mat-option value="Transfer">{{ 'COMMON.TYPES.TRANSFER' | translate }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="flex-1">
+                <mat-label>{{ 'COMMON.LABELS.AMOUNT' | translate }}</mat-label>
+                <input matInput type="number" formControlName="amount"
+                    [placeholder]="'TRANSACTIONS.FORM.PLACEHOLDER_AMOUNT' | translate">
+                <span matPrefix>$&nbsp;</span>
+                <mat-error *ngIf="form.get('amount')?.hasError('required')">{{ 'COMMON.ERRORS.AMOUNT_REQUIRED' |
+                    translate }}</mat-error>
+                <mat-error *ngIf="form.get('amount')?.hasError('min')">{{ 'COMMON.ERRORS.AMOUNT_MIN' | translate
+                    }}</mat-error>
+            </mat-form-field>
+        </div>
+
+        <!-- Row 2: Account & Category -->
+        <div class="flex flex-col sm:flex-row gap-4">
+            <mat-form-field appearance="outline" class="flex-1">
+                <mat-label>{{ 'COMMON.LABELS.ACCOUNT' | translate }}</mat-label>
+                <mat-select formControlName="accountId">
+                    <mat-option *ngFor="let acc of accounts" [value]="acc.id">
+                        {{ acc.name }}
+                    </mat-option>
+                </mat-select>
+                <mat-error *ngIf="form.get('accountId')?.hasError('required')">{{ 'COMMON.ERRORS.ACCOUNT_REQUIRED' |
+                    translate }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="flex-1" *ngIf="form.get('type')?.value !== 'Transfer'">
+                <mat-label>{{ 'COMMON.LABELS.CATEGORY' | translate }}</mat-label>
+                <mat-select formControlName="categoryId">
+                    <mat-option *ngIf="filteredCategories.length === 0" disabled>{{ 'COMMON.ERRORS.NO_CATEGORIES' |
+                        translate }}</mat-option>
+                    <mat-option *ngFor="let cat of filteredCategories" [value]="cat.id">
+                        <mat-icon *ngIf="cat.icon" [style.color]="cat.color">{{ cat.icon }}</mat-icon>
+                        {{ cat.name }}
+                    </mat-option>
+                </mat-select>
+                <mat-error *ngIf="form.get('categoryId')?.hasError('required')">{{ 'COMMON.ERRORS.CATEGORY_REQUIRED' |
+                    translate }}</mat-error>
+                <mat-error *ngIf="form.get('categoryId')?.hasError('invalidCategoryForType')">{{
+                    'COMMON.ERRORS.INVALID_CATEGORY' | translate }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="flex-1" *ngIf="form.get('type')?.value === 'Transfer'">
+                <mat-label>{{ 'TRANSACTIONS.FORM.RECIPIENT_ACCOUNT' | translate }}</mat-label>
+                <mat-select formControlName="recipientAccountId">
+                    <ng-container *ngFor="let acc of accounts">
+                        <!-- Cannot transfer to self -->
+                        <mat-option *ngIf="acc.id !== form.get('accountId')?.value" [value]="acc.id">
+                            {{ acc.name }}
+                        </mat-option>
+                    </ng-container>
+                </mat-select>
+                <mat-error *ngIf="form.get('recipientAccountId')?.hasError('required')">{{
+                    'COMMON.ERRORS.RECIPIENT_REQUIRED' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+
+        <!-- Row 3: Date -->
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>{{ 'COMMON.LABELS.DATE' | translate }}</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="transactionDate">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="form.get('transactionDate')?.hasError('required')">{{ 'COMMON.ERRORS.DATE_REQUIRED' |
+                translate }}</mat-error>
+        </mat-form-field>
+
+        <!-- Description -->
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>{{ 'COMMON.LABELS.DESCRIPTION' | translate }}</mat-label>
+            <input matInput formControlName="description"
+                [placeholder]="'TRANSACTIONS.FORM.PLACEHOLDER_DESCRIPTION' | translate">
+        </mat-form-field>
+
+        <!-- Notes -->
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>{{ 'COMMON.LABELS.NOTES' | translate }}</mat-label>
+            <textarea matInput formControlName="notes" rows="3"
+                [placeholder]="'TRANSACTIONS.FORM.PLACEHOLDER_NOTES' | translate"></textarea>
+        </mat-form-field>
+
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">{{ 'COMMON.ACTIONS.CANCEL' | translate }}</button>
+    <button mat-flat-button color="primary" (click)="onSubmit()" [disabled]="form.invalid">
+        {{ isEditMode ? ('COMMON.ACTIONS.SAVE_CHANGES' | translate) : ('TRANSACTIONS.FORM.CREATE' | translate) }}
+    </button>
+</mat-dialog-actions>

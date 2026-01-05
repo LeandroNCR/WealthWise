@@ -1,0 +1,111 @@
+<div class="container mx-auto p-4">
+    <app-page-header [title]="'TRANSACTIONS.TITLE' | translate" [subtitle]="'TRANSACTIONS.SUBTITLE' | translate"
+        [actionLabel]="'TRANSACTIONS.NEW' | translate" (actionClick)="openTransactionDialog()">
+    </app-page-header>
+
+    <app-transaction-filters [accounts]="accounts" [categories]="categories" (filterChange)="onFilterChange($event)">
+    </app-transaction-filters>
+
+    <div class="mat-elevation-z2 rounded-lg overflow-hidden bg-surface">
+        <div class="relative min-h-[300px]">
+            <div *ngIf="isLoading" class="absolute inset-0 z-10 bg-white/50 flex items-center justify-center">
+                <!-- Spinner could go here, relying on text for now or global spinner -->
+                {{ 'COMMON.LABELS.PROCESSING' | translate }}
+            </div>
+
+            <table mat-table [dataSource]="transactions" class="w-full" matSort>
+
+                <!-- Date Column -->
+                <ng-container matColumnDef="date">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header> {{ 'COMMON.LABELS.DATE' | translate }} </th>
+                    <td mat-cell *matCellDef="let row"> {{row.transactionDate | date:'mediumDate'}} </td>
+                </ng-container>
+
+                <!-- Category Column -->
+                <ng-container matColumnDef="category">
+                    <th mat-header-cell *matHeaderCellDef> {{ 'COMMON.LABELS.CATEGORY' | translate }} </th>
+                    <td mat-cell *matCellDef="let row">
+                        <div class="flex items-center gap-2">
+                            <mat-icon [style.color]="row.categoryColor" *ngIf="row.categoryIcon">{{ row.categoryIcon
+                                }}</mat-icon>
+                            <mat-icon *ngIf="!row.categoryIcon">category</mat-icon>
+                            <span>{{ row.categoryName || ('TRANSACTIONS.UNCATEGORIZED' | translate) }}</span>
+                        </div>
+                    </td>
+                </ng-container>
+
+                <!-- Description Column -->
+                <ng-container matColumnDef="description">
+                    <th mat-header-cell *matHeaderCellDef> {{ 'COMMON.LABELS.DESCRIPTION' | translate }} </th>
+                    <td mat-cell *matCellDef="let row">
+                        <div class="flex flex-col">
+                            <span class="font-medium">{{row.description || ('TRANSACTIONS.NO_DESCRIPTION' |
+                                translate)}}</span>
+                            <span class="text-xs text-secondary" *ngIf="row.notes">{{row.notes |
+                                slice:0:30}}{{row.notes?.length > 30 ? '...' : ''}}</span>
+                        </div>
+                    </td>
+                </ng-container>
+
+                <!-- Account Column -->
+                <ng-container matColumnDef="account">
+                    <th mat-header-cell *matHeaderCellDef> {{ 'COMMON.LABELS.ACCOUNT' | translate }} </th>
+                    <td mat-cell *matCellDef="let row">
+                        <mat-chip-set>
+                            <mat-chip [disableRipple]="true" class="text-xs">{{ row.accountName }}</mat-chip>
+                        </mat-chip-set>
+                    </td>
+                </ng-container>
+
+                <!-- Amount Column -->
+                <ng-container matColumnDef="amount">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header> {{ 'COMMON.LABELS.AMOUNT' | translate }}
+                    </th>
+                    <td mat-cell *matCellDef="let row" class="font-bold"
+                        [ngClass]="{'text-green-600': row.type === 'Income', 'text-red-600': row.type === 'Expense' || row.type === 'Transfer' }">
+                        {{ row.type === 'Expense' || row.type === 'Transfer' ? '-' : '+' }} {{ row.amount | currency }}
+                    </td>
+                </ng-container>
+
+                <!-- Actions Column -->
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef class="w-20"> </th>
+                    <td mat-cell *matCellDef="let row">
+                        <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Actions">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #menu="matMenu">
+                            <button mat-menu-item (click)="openTransactionDialog(row)">
+                                <mat-icon>edit</mat-icon>
+                                <span>{{ 'COMMON.ACTIONS.EDIT' | translate }}</span>
+                            </button>
+                            <button mat-menu-item (click)="deleteTransaction(row)" class="text-warn">
+                                <mat-icon color="warn">delete</mat-icon>
+                                <span class="text-warn">{{ 'COMMON.ACTIONS.DELETE' | translate }}</span>
+                            </button>
+                        </mat-menu>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                <!-- No Data Row -->
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell p-8 text-center" [attr.colspan]="displayedColumns.length">
+                        <div class="flex flex-col items-center justify-center text-secondary">
+                            <mat-icon class="text-4xl mb-2 opacity-50">receipt_long</mat-icon>
+                            <p class="text-lg">{{ 'TRANSACTIONS.EMPTY_STATE.TITLE' | translate }}</p>
+                            <p class="text-sm" *ngIf="totalCount == 0 && !isLoading">{{
+                                'TRANSACTIONS.EMPTY_STATE.SUBTITLE' | translate }}</p>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <mat-paginator [length]="totalCount" [pageSize]="filter.pageSize" [pageSizeOptions]="[5, 10, 25, 100]"
+            [pageIndex]="filter.pageNumber - 1" (page)="onPageChange($event)" aria-label="Select page of transactions">
+        </mat-paginator>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+# .NET Build artifacts
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+*.user
+*.suo
+*.cache
+
+# NuGet packages
+*.nupkg
+**/packages/
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+
+# Documentation
+**/docs/
+**/*.md
+!README.md
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Environment files
+.env
+.env.local
+*.Development.json
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db

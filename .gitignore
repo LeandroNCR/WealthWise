@@ -1,0 +1,29 @@
+# System Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs
+*.njsproj
+*.sln.docstates
+
+# Helper scripts
+scripts/
+
+# Data
+*.sqlite
+*.db
+
+# Logs
+logs/
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local

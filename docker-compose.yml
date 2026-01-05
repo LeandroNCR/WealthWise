@@ -1,0 +1,104 @@
+# =============================================================================
+# Finance Tracker - Full Stack Docker Compose (OPTIONAL)
+# =============================================================================
+#
+# ⚠️  NOTA IMPORTANTE:
+# Este archivo es OPCIONAL y solo sirve para desarrollo rápido local.
+#
+# En PRODUCCIÓN, cada servicio se despliega INDEPENDIENTEMENTE:
+#   - Backend  → Render/Fly.io (Docker container)
+#   - Frontend → Vercel/Netlify (npm build)
+#   - Database → Neon/Render (managed service)
+#
+# Para simular mejor el entorno de producción durante desarrollo:
+#   1. Base de datos: usar sql/docker-compose.yml
+#   2. Backend: docker build + docker run (o dotnet run)
+#   3. Frontend: npm start (sin Docker)
+#
+# Usa este archivo solo si quieres iniciar todo de una vez para pruebas rápidas.
+# =============================================================================
+
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: financetracker-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: financetracker
+      POSTGRES_PASSWORD: your_secure_password  # Change this
+      POSTGRES_DB: financetracker
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql
+      - ./sql/002_seed_categories.sql:/docker-entrypoint-initdb.d/002_seed_categories.sql
+      - ./sql/003_demo_data.sql:/docker-entrypoint-initdb.d/003_demo_data.sql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U financetracker -d financetracker" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - financetracker-network
+
+  # .NET API
+  api:
+    build:
+      context: ./backend
+      dockerfile: net.dockerfile
+    container_name: financetracker-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5000
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=financetracker;Username=financetracker;Password=your_secure_password
+      - AllowedOrigins__0=http://localhost:4200
+      - AllowedOrigins__1=http://localhost:3000
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - financetracker-network
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:5000/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # pgAdmin for database management (optional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: financetracker-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@financetracker.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - financetracker-network
+    profiles:
+      - tools
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  financetracker-network:
+    driver: bridge

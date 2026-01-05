@@ -1,0 +1,90 @@
+<div class="container mx-auto p-4">
+    <app-page-header [title]="'CATEGORIES.TITLE' | translate" [subtitle]="'CATEGORIES.SUBTITLE' | translate"
+        [actionLabel]="'CATEGORIES.NEW' | translate" (actionClick)="openCategoryDialog()">
+    </app-page-header>
+
+    <mat-card>
+        <mat-tab-group>
+            <mat-tab [label]="'CATEGORIES.TABS.EXPENSES' | translate">
+                <div class="p-4">
+                    <table mat-table [dataSource]="expenseCategories" class="w-full">
+                        <!-- Icon Column -->
+                        <ng-container matColumnDef="icon">
+                            <th mat-header-cell *matHeaderCellDef> {{ 'COMMON.LABELS.ICON' | translate }} </th>
+                            <td mat-cell *matCellDef="let element">
+                                <mat-icon [style.color]="element.color">{{ element.icon }}</mat-icon>
+                            </td>
+                        </ng-container>
+
+                        <!-- Name Column -->
+                        <ng-container matColumnDef="name">
+                            <th mat-header-cell *matHeaderCellDef> {{ 'COMMON.LABELS.NAME' | translate }} </th>
+                            <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                        </ng-container>
+
+                        <!-- Actions Column -->
+                        <ng-container matColumnDef="actions">
+                            <th mat-header-cell *matHeaderCellDef class="text-right"> {{ 'COMMON.LABELS.ACTIONS' |
+                                translate }} </th>
+                            <td mat-cell *matCellDef="let element" class="text-right">
+                                <button mat-icon-button color="primary" (click)="openCategoryDialog(element)"
+                                    *ngIf="!element.isSystem">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                                <button mat-icon-button color="warn" (click)="deleteCategory(element)"
+                                    *ngIf="!element.isSystem">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                                <span *ngIf="element.isSystem" class="text-xs text-gray-400 italic pr-4">{{
+                                    'COMMON.LABELS.SYSTEM' | translate }}</span>
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                    </table>
+                </div>
+            </mat-tab>
+            <mat-tab [label]="'CATEGORIES.TABS.INCOME' | translate">
+                <div class="p-4">
+                    <table mat-table [dataSource]="incomeCategories" class="w-full">
+                        <!-- Icon Column -->
+                        <ng-container matColumnDef="icon">
+                            <th mat-header-cell *matHeaderCellDef> {{ 'COMMON.LABELS.ICON' | translate }} </th>
+                            <td mat-cell *matCellDef="let element">
+                                <mat-icon [style.color]="element.color">{{ element.icon }}</mat-icon>
+                            </td>
+                        </ng-container>
+
+                        <!-- Name Column -->
+                        <ng-container matColumnDef="name">
+                            <th mat-header-cell *matHeaderCellDef> {{ 'COMMON.LABELS.NAME' | translate }} </th>
+                            <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                        </ng-container>
+
+                        <!-- Actions Column -->
+                        <ng-container matColumnDef="actions">
+                            <th mat-header-cell *matHeaderCellDef class="text-right"> {{ 'COMMON.LABELS.ACTIONS' |
+                                translate }} </th>
+                            <td mat-cell *matCellDef="let element" class="text-right">
+                                <button mat-icon-button color="primary" (click)="openCategoryDialog(element)"
+                                    *ngIf="!element.isSystem">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                                <button mat-icon-button color="warn" (click)="deleteCategory(element)"
+                                    *ngIf="!element.isSystem">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                                <span *ngIf="element.isSystem" class="text-xs text-gray-400 italic pr-4">{{
+                                    'COMMON.LABELS.SYSTEM' | translate }}</span>
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                    </table>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </mat-card>
+</div>

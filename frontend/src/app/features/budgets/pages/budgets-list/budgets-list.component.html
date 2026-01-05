@@ -1,0 +1,59 @@
+<div class="container mx-auto p-4">
+    <app-page-header [title]="'BUDGETS.TITLE' | translate" [subtitle]="'BUDGETS.SUBTITLE' | translate" [actionLabel]="'BUDGETS.NEW' | translate"
+        (actionClick)="openBudgetDialog()">
+    </app-page-header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <mat-card *ngFor="let budget of budgets" class="budget-card">
+            <mat-card-header>
+                <div mat-card-avatar class="flex items-center justify-center rounded-full bg-gray-100"
+                    [style.color]="budget.categoryColor">
+                    <mat-icon>{{ budget.categoryIcon || 'category' }}</mat-icon>
+                </div>
+                <mat-card-title>{{ budget.categoryName }}</mat-card-title>
+                <mat-card-subtitle>{{ budget.periodStart | date:'MMM yyyy' }}</mat-card-subtitle>
+                <span class="flex-auto"></span>
+                <button mat-icon-button [matMenuTriggerFor]="menu">
+                    <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #menu="matMenu">
+                    <button mat-menu-item (click)="openBudgetDialog(budget)">
+                        <mat-icon>edit</mat-icon>
+                        <span>{{ 'COMMON.ACTIONS.EDIT' | translate }}</span>
+                    </button>
+                    <button mat-menu-item (click)="deleteBudget(budget)">
+                        <mat-icon color="warn">delete</mat-icon>
+                        <span>{{ 'COMMON.ACTIONS.DELETE' | translate }}</span>
+                    </button>
+                </mat-menu>
+            </mat-card-header>
+            <mat-card-content class="pt-4">
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-medium">{{ 'BUDGETS.SPENT' | translate }}: {{ budget.spent | currency }}</span>
+                    <span class="text-sm font-medium">{{ 'BUDGETS.LIMIT' | translate }}: {{ budget.amount | currency }}</span>
+                </div>
+                <mat-progress-bar [mode]="'determinate'" [value]="budget.percentage"
+                    [color]="budget.isOverBudget ? 'warn' : 'primary'" class="rounded-full h-3">
+                </mat-progress-bar>
+                <div class="text-right mt-1">
+                    <span class="text-xs" [class.text-red-500]="budget.isOverBudget"
+                        [class.text-gray-500]="!budget.isOverBudget">
+                        {{ budget.percentage }}% {{ 'BUDGETS.USED' | translate }}
+                    </span>
+                </div>
+                <div class="mt-2 text-sm text-gray-600">
+                    {{ 'COMMON.LABELS.REMAINING' | translate }}: <span [class.font-bold]="true" [class.text-green-600]="!budget.isOverBudget">{{
+                        budget.remaining | currency }}</span>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- Empty State -->
+        <div *ngIf="budgets.length === 0 && !isLoading"
+            class="col-span-full flex flex-col items-center justify-center p-12 text-gray-500 bg-gray-50 rounded-lg">
+            <mat-icon class="text-6xl mb-4 h-16 w-16">savings</mat-icon>
+            <p class="text-xl">{{ 'BUDGETS.EMPTY_STATE.TITLE' | translate }}</p>
+            <button mat-button color="primary" (click)="openBudgetDialog()">{{ 'BUDGETS.EMPTY_STATE.ACTION' | translate }}</button>
+        </div>
+    </div>
+</div>

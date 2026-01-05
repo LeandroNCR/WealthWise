@@ -1,0 +1,69 @@
+<app-loader></app-loader>
+<div class="app-container" *ngIf="user$ | async as user; else landing">
+  <mat-toolbar color="primary" class="app-toolbar">
+    <button mat-icon-button (click)="snav.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="ml-2">{{ 'COMMON.APP_NAME' | translate }}</span>
+    <span class="spacer"></span>
+    <app-currency-switcher></app-currency-switcher>
+    <app-language-switcher></app-language-switcher>
+    <span class="text-sm mr-4 hidden md:inline">{{ 'COMMON.WELCOME' | translate:{name: user.firstName} }}</span>
+    <button mat-icon-button (click)="authService.logout()" title="{{ 'COMMON.LOGOUT' | translate }}">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <mat-sidenav-container class="app-sidenav-container">
+    <mat-sidenav #snav [mode]="isMobile() ? 'over' : 'side'" [opened]="!isMobile()" class="app-sidenav">
+
+      <mat-nav-list>
+        <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link" (click)="onNavClick(snav)">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>{{ 'COMMON.DASHBOARD' | translate }}</span>
+        </a>
+        <a mat-list-item routerLink="/accounts" routerLinkActive="active-link" (click)="onNavClick(snav)">
+          <mat-icon matListItemIcon>account_balance</mat-icon>
+          <span matListItemTitle>{{ 'COMMON.ACCOUNTS' | translate }}</span>
+        </a>
+        <a mat-list-item routerLink="/transactions" routerLinkActive="active-link" (click)="onNavClick(snav)">
+          <mat-icon matListItemIcon>receipt_long</mat-icon>
+          <span matListItemTitle>{{ 'COMMON.TRANSACTIONS' | translate }}</span>
+        </a>
+        <a mat-list-item routerLink="/budgets" routerLinkActive="active-link" (click)="onNavClick(snav)">
+          <mat-icon matListItemIcon>pie_chart</mat-icon>
+          <span matListItemTitle>{{ 'COMMON.BUDGETS' | translate }}</span>
+        </a>
+        <a mat-list-item routerLink="/goals" routerLinkActive="active-link" (click)="onNavClick(snav)">
+          <mat-icon matListItemIcon>flag</mat-icon>
+          <span matListItemTitle>{{ 'COMMON.GOALS' | translate }}</span>
+        </a>
+        <a mat-list-item routerLink="/categories" routerLinkActive="active-link" (click)="onNavClick(snav)">
+          <mat-icon matListItemIcon>category</mat-icon>
+          <span matListItemTitle>{{ 'COMMON.CATEGORIES' | translate }}</span>
+        </a>
+        <a mat-list-item routerLink="/reports" routerLinkActive="active-link" (click)="onNavClick(snav)">
+          <mat-icon matListItemIcon>bar_chart</mat-icon>
+          <span matListItemTitle>{{ 'COMMON.REPORTS' | translate }}</span>
+        </a>
+        <a mat-list-item routerLink="/profile" routerLinkActive="active-link" (click)="onNavClick(snav)">
+          <mat-icon matListItemIcon>person</mat-icon>
+          <span matListItemTitle>{{ 'COMMON.PROFILE' | translate }}</span>
+        </a>
+      </mat-nav-list>
+
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <div class="content-wrapper" [@routeAnimations]="getRouteAnimationData()">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
+
+<ng-template #landing>
+  <div [@routeAnimations]="getRouteAnimationData()">
+    <router-outlet></router-outlet>
+  </div>
+</ng-template>

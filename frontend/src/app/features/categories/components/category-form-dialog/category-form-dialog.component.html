@@ -1,0 +1,79 @@
+<h2 mat-dialog-title>{{ (isEditMode ? 'CATEGORIES.EDIT' : 'CATEGORIES.NEW') | translate }}</h2>
+<mat-dialog-content>
+    <form [formGroup]="form" class="flex flex-col gap-4 py-4">
+
+        <mat-form-field appearance="outline">
+            <mat-label>{{ 'CATEGORIES.FORM.CATEGORY_NAME' | translate }}</mat-label>
+            <input matInput formControlName="name" [placeholder]="'CATEGORIES.FORM.PLACEHOLDER_NAME' | translate">
+            <mat-error *ngIf="form.get('name')?.hasError('required')">{{ 'CATEGORIES.FORM.NAME_REQUIRED' | translate
+                }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>{{ 'CATEGORIES.FORM.TYPE' | translate }}</mat-label>
+            <mat-select formControlName="type">
+                <mat-option value="Income">{{ 'COMMON.TYPES.INCOME' | translate }}</mat-option>
+                <mat-option value="Expense">{{ 'COMMON.TYPES.EXPENSE' | translate }}</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+            <!-- Minimal Icon Selector using Select -->
+            <mat-form-field appearance="outline" class="flex-1">
+                <mat-label>{{ 'CATEGORIES.FORM.ICON' | translate }}</mat-label>
+                <mat-select formControlName="icon">
+                    <mat-select-trigger>
+                        <div class="flex items-center gap-2">
+                            <mat-icon>{{ form.get('icon')?.value }}</mat-icon>
+                            <span>{{ form.get('icon')?.value }}</span>
+                        </div>
+                    </mat-select-trigger>
+                    <mat-option *ngFor="let icon of icons" [value]="icon">
+                        <div class="flex items-center gap-2">
+                            <mat-icon>{{ icon }}</mat-icon>
+                            <span>{{ icon }}</span>
+                        </div>
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <!-- Minimal Color Selector -->
+            <mat-form-field appearance="outline" class="flex-1">
+                <mat-label>{{ 'CATEGORIES.FORM.COLOR' | translate }}</mat-label>
+                <mat-select formControlName="color">
+                    <mat-select-trigger>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 rounded-full" [style.background-color]="form.get('color')?.value"></div>
+                            <span>{{ form.get('color')?.value }}</span>
+                        </div>
+                    </mat-select-trigger>
+                    <mat-option *ngFor="let color of colors" [value]="color">
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 rounded-full" [style.background-color]="color"></div>
+                            <span>{{ color }}</span>
+                        </div>
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <!-- Preview -->
+        <div class="flex justify-center py-2">
+            <div class="flex flex-col items-center p-4 border rounded-lg bg-gray-50 dark:bg-gray-800">
+                <span class="text-xs text-gray-500 mb-2">{{ 'CATEGORIES.FORM.PREVIEW' | translate }}</span>
+                <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-opacity-10"
+                    [style.background-color]="form.get('color')?.value + '20'" [style.color]="form.get('color')?.value">
+                    <mat-icon>{{ form.get('icon')?.value }}</mat-icon>
+                    <span class="font-medium">{{ form.get('name')?.value || ('CATEGORIES.FORM.PREVIEW_PLACEHOLDER' |
+                        translate) }}</span>
+                </div>
+            </div>
+        </div>
+
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">{{ 'COMMON.ACTIONS.CANCEL' | translate }}</button>
+    <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="onSubmit()">{{ (isEditMode ?
+        'CATEGORIES.FORM.UPDATE' : 'CATEGORIES.FORM.CREATE') | translate }}</button>
+</mat-dialog-actions>

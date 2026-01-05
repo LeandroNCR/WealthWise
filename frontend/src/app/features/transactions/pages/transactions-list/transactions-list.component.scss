@@ -1,0 +1,33 @@
+.text-warn {
+    color: var(--mat-warn-color);
+}
+
+.text-secondary {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+// Responsive table container
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+// Mobile optimizations
+@media (max-width: 768px) {
+    table.mat-mdc-table {
+        min-width: 600px;
+    }
+
+    .mat-mdc-header-cell,
+    .mat-mdc-cell {
+        padding: 8px 12px !important;
+        font-size: 0.85rem;
+    }
+}
+
+// Dark theme support
+:host-context(.dark-theme) {
+    .text-secondary {
+        color: rgba(255, 255, 255, 0.6);
+    }
+}

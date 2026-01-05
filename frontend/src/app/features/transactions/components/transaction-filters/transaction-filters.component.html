@@ -1,0 +1,71 @@
+<mat-expansion-panel expanded="true" class="mb-4">
+    <mat-expansion-panel-header>
+        <mat-panel-title>
+            <mat-icon class="mr-2">filter_list</mat-icon>
+            {{ 'COMMON.FILTERS.TITLE' | translate }}
+        </mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <form [formGroup]="filterForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-2">
+
+        <!-- Search -->
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>{{ 'COMMON.LABELS.SEARCH' | translate }}</mat-label>
+            <input matInput formControlName="searchTerm"
+                [placeholder]="'COMMON.FILTERS.SEARCH_PLACEHOLDER' | translate">
+            <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <!-- Type -->
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>{{ 'COMMON.LABELS.TYPE' | translate }}</mat-label>
+            <mat-select formControlName="type">
+                <mat-option value="">{{ 'COMMON.TYPES.ALL_TYPES' | translate }}</mat-option>
+                <mat-option value="Income">{{ 'COMMON.TYPES.INCOME' | translate }}</mat-option>
+                <mat-option value="Expense">{{ 'COMMON.TYPES.EXPENSE' | translate }}</mat-option>
+                <mat-option value="Transfer">{{ 'COMMON.TYPES.TRANSFER' | translate }}</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- Category -->
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>{{ 'COMMON.LABELS.CATEGORY' | translate }}</mat-label>
+            <mat-select formControlName="categoryId">
+                <mat-option value="">{{ 'COMMON.FILTERS.ALL_CATEGORIES' | translate }}</mat-option>
+                <mat-option *ngFor="let cat of categories" [value]="cat.id">
+                    {{ cat.name }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- Account -->
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>{{ 'COMMON.LABELS.ACCOUNT' | translate }}</mat-label>
+            <mat-select formControlName="accountId">
+                <mat-option value="">{{ 'COMMON.FILTERS.ALL_ACCOUNTS' | translate }}</mat-option>
+                <mat-option *ngFor="let acc of accounts" [value]="acc.id">
+                    {{ acc.name }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- Date Range -->
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>{{ 'COMMON.LABELS.DATE_RANGE' | translate }}</mat-label>
+            <mat-date-range-input [rangePicker]="picker">
+                <input matStartDate formControlName="startDate" [placeholder]="'COMMON.LABELS.START_DATE' | translate">
+                <input matEndDate formControlName="endDate" [placeholder]="'COMMON.LABELS.END_DATE' | translate">
+            </mat-date-range-input>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+
+        <!-- Actions -->
+        <div class="flex items-center justify-end col-span-1 md:col-span-2 lg:col-span-3">
+            <button mat-button color="warn" (click)="clearFilters()" type="button" *ngIf="filterForm.dirty">
+                {{ 'COMMON.ACTIONS.CLEAR_FILTERS' | translate }}
+            </button>
+        </div>
+
+    </form>
+</mat-expansion-panel>

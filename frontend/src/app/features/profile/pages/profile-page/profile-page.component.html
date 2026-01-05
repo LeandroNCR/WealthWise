@@ -1,0 +1,96 @@
+<div class="container mx-auto p-4">
+    <app-page-header [title]="'PROFILE.TITLE' | translate" [subtitle]="'PROFILE.SUBTITLE' | translate">
+    </app-page-header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Profile Details Card -->
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>{{ 'PROFILE.PERSONAL_INFO' | translate }}</mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="pt-4">
+                <form [formGroup]="profileForm" (ngSubmit)="onUpdateProfile()" class="flex flex-col gap-4">
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{ 'PROFILE.FIELDS.USERNAME' | translate }}</mat-label>
+                        <input matInput formControlName="username">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{ 'PROFILE.FIELDS.EMAIL' | translate }}</mat-label>
+                        <input matInput formControlName="email">
+                    </mat-form-field>
+
+                    <div class="flex gap-4">
+                        <mat-form-field appearance="outline" class="flex-1">
+                            <mat-label>{{ 'PROFILE.FIELDS.FIRST_NAME' | translate }}</mat-label>
+                            <input matInput formControlName="firstName">
+                            <mat-error *ngIf="profileForm.get('firstName')?.hasError('required')">{{
+                                'COMMON.ERRORS.REQUIRED' | translate }}</mat-error>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="flex-1">
+                            <mat-label>{{ 'PROFILE.FIELDS.LAST_NAME' | translate }}</mat-label>
+                            <input matInput formControlName="lastName">
+                            <mat-error *ngIf="profileForm.get('lastName')?.hasError('required')">{{
+                                'COMMON.ERRORS.REQUIRED' | translate }}</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{ 'PROFILE.FIELDS.PHONE' | translate }}</mat-label>
+                        <input matInput formControlName="phoneNumber">
+                    </mat-form-field>
+
+                    <div class="flex justify-end mt-4">
+                        <button mat-raised-button color="primary" [disabled]="profileForm.invalid || isLoadingProfile">
+                            {{ isLoadingProfile ? ('PROFILE.BUTTONS.SAVING' | translate) :
+                            ('COMMON.ACTIONS.SAVE_CHANGES' | translate) }}
+                        </button>
+                    </div>
+                </form>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- Change Password Card -->
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>{{ 'PROFILE.SECURITY' | translate }}</mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="pt-4">
+                <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="flex flex-col gap-4">
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{ 'PROFILE.FIELDS.CURRENT_PASSWORD' | translate }}</mat-label>
+                        <input matInput type="password" formControlName="currentPassword">
+                        <mat-error *ngIf="passwordForm.get('currentPassword')?.hasError('required')">{{
+                            'COMMON.ERRORS.REQUIRED' | translate }}</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{ 'PROFILE.FIELDS.NEW_PASSWORD' | translate }}</mat-label>
+                        <input matInput type="password" formControlName="newPassword">
+                        <mat-error *ngIf="passwordForm.get('newPassword')?.hasError('required')">{{
+                            'COMMON.ERRORS.REQUIRED' | translate }}</mat-error>
+                        <mat-error *ngIf="passwordForm.get('newPassword')?.hasError('minlength')">{{
+                            'COMMON.ERRORS.MIN_LENGTH' | translate:{min: 6} }}</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>{{ 'PROFILE.FIELDS.CONFIRM_PASSWORD' | translate }}</mat-label>
+                        <input matInput type="password" formControlName="confirmNewPassword">
+                        <mat-error *ngIf="passwordForm.get('confirmNewPassword')?.hasError('required')">{{
+                            'COMMON.ERRORS.REQUIRED' | translate }}</mat-error>
+                        <mat-error *ngIf="passwordForm.hasError('mismatch')">{{ 'COMMON.ERRORS.PASSWORD_MISMATCH' |
+                            translate }}</mat-error>
+                    </mat-form-field>
+
+                    <div class="flex justify-end mt-4">
+                        <button mat-raised-button color="warn" [disabled]="passwordForm.invalid || isLoadingPassword">
+                            {{ isLoadingPassword ? ('PROFILE.BUTTONS.CHANGING' | translate) :
+                            ('PROFILE.BUTTONS.CHANGE_PASSWORD' | translate) }}
+                        </button>
+                    </div>
+                </form>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

@@ -1,0 +1,156 @@
+.dashboard-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 500;
+
+      @media (max-width: 768px) {
+        font-size: 1.5rem;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      @media (max-width: 768px) {
+        gap: 8px;
+      }
+
+      .period {
+        color: rgba(0, 0, 0, 0.6);
+        font-size: 0.9rem;
+
+        @media (max-width: 768px) {
+          font-size: 0.8rem;
+        }
+      }
+    }
+  }
+
+  .loading-container,
+  .error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 400px;
+
+    @media (max-width: 768px) {
+      height: 250px;
+    }
+  }
+
+  .summary-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+
+    @media (max-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+    }
+
+    mat-card {
+      height: 100%;
+
+      mat-card-title {
+        font-size: 1rem;
+        color: rgba(0, 0, 0, 0.6);
+
+        @media (max-width: 768px) {
+          font-size: 0.85rem;
+        }
+      }
+
+      .currency {
+        font-size: 1.8rem;
+        font-weight: 500;
+        display: block;
+        margin-top: 8px;
+
+        @media (max-width: 768px) {
+          font-size: 1.4rem;
+        }
+
+        &.income {
+          color: #4caf50;
+        }
+
+        &.expense {
+          color: #f44336;
+        }
+
+        &.positive {
+          color: #4caf50;
+        }
+
+        &.negative {
+          color: #f44336;
+        }
+      }
+
+      .rate {
+        font-size: 0.9rem;
+        color: rgba(0, 0, 0, 0.6);
+        margin-top: 4px;
+        display: block;
+
+        @media (max-width: 768px) {
+          font-size: 0.8rem;
+        }
+      }
+    }
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .chart-card {
+      min-height: 400px;
+
+      @media (max-width: 768px) {
+        min-height: 280px;
+      }
+
+      &.large {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}

@@ -1,0 +1,333 @@
+{
+    "COMMON": {
+        "APP_NAME": "WealthWise",
+        "LOGIN": "Login",
+        "REGISTER": "Register",
+        "LOGOUT": "Logout",
+        "DASHBOARD": "Dashboard",
+        "ACCOUNTS": "Accounts",
+        "TRANSACTIONS": "Transactions",
+        "BUDGETS": "Budgets",
+        "GOALS": "Goals",
+        "REPORTS": "Reports",
+        "PROFILE": "Profile",
+        "CATEGORIES": "Categories",
+        "WELCOME": "Welcome, {{name}}",
+        "RETRY": "Retry",
+        "ACTIONS": {
+            "EDIT": "Edit",
+            "DELETE": "Delete",
+            "CANCEL": "Cancel",
+            "SAVE": "Save",
+            "SAVE_CHANGES": "Save Changes",
+            "CREATE": "Create",
+            "CLEAR_FILTERS": "Clear Filters",
+            "BACK_TO_HOME": "Back to Home"
+        },
+        "LABELS": {
+            "DATE": "Date",
+            "AMOUNT": "Amount",
+            "DESCRIPTION": "Description",
+            "NOTES": "Notes",
+            "TYPE": "Type",
+            "ACCOUNT": "Account",
+            "CATEGORY": "Category",
+            "NAME": "Name",
+            "ICON": "Icon",
+            "ACTIONS": "Actions",
+            "PROCESSING": "Processing...",
+            "SYSTEM": "System",
+            "REMAINING": "Remaining",
+            "SEARCH": "Search",
+            "DATE_RANGE": "Date Range",
+            "START_DATE": "Start date",
+            "END_DATE": "End date"
+        },
+        "TYPES": {
+            "INCOME": "Income",
+            "EXPENSE": "Expense",
+            "TRANSFER": "Transfer",
+            "ALL_TYPES": "All Types"
+        },
+        "ERRORS": {
+            "REQUIRED": "Required",
+            "AMOUNT_REQUIRED": "Amount is required",
+            "AMOUNT_MIN": "Amount must be greater than 0",
+            "ACCOUNT_REQUIRED": "Account is required",
+            "CATEGORY_REQUIRED": "Category is required",
+            "DATE_REQUIRED": "Date is required",
+            "RECIPIENT_REQUIRED": "Recipient is required",
+            "INVALID_CATEGORY": "Invalid category for type",
+            "NO_CATEGORIES": "No categories for this type",
+            "MIN_LENGTH": "Must be at least {{min}} characters",
+            "INVALID_EMAIL": "Invalid email address",
+            "PASSWORD_MISMATCH": "Passwords do not match"
+        },
+        "EMPTY_STATES": {
+            "NO_DATA": "No data available",
+            "NO_DATA_PERIOD": "No data available for the selected period"
+        },
+        "FILTERS": {
+            "TITLE": "Filters",
+            "ALL_CATEGORIES": "All Categories",
+            "ALL_ACCOUNTS": "All Accounts",
+            "SEARCH_PLACEHOLDER": "Description or Category"
+        }
+    },
+    "DASHBOARD": {
+        "TITLE": "Financial Overview",
+        "SUMMARY": {
+            "TOTAL_BALANCE": "Total Balance",
+            "INCOME": "Income",
+            "EXPENSES": "Expenses",
+            "SAVINGS": "Savings",
+            "THIS_MONTH": "this month",
+            "SAVINGS_RATE": "savings rate"
+        },
+        "CHARTS": {
+            "BALANCE_EVOLUTION": "Balance Evolution",
+            "TOTAL_BALANCE": "Total Balance",
+            "INCOME_VS_EXPENSES": "Income vs Expenses",
+            "EXPENSE_DISTRIBUTION": "Expense Distribution",
+            "MONTHLY_BUDGETS": "Monthly Budgets",
+            "RECENT_TRANSACTIONS": "Recent Transactions",
+            "TRANSACTION": "Transaction",
+            "NO_EXPENSE_DATA": "No expense data for this period",
+            "NO_BUDGETS": "No active budgets for this month",
+            "NO_TRANSACTIONS": "No recent transactions"
+        }
+    },
+    "REPORTS": {
+        "TITLE": "Financial Reports",
+        "SUBTITLE": "Analyze your financial health",
+        "EXPORT_PDF": "Export PDF",
+        "TOTAL_INCOME": "Total Income",
+        "TOTAL_EXPENSES": "Total Expenses",
+        "NET_SAVED": "Net Saved",
+        "SAVINGS_RATE": "Savings Rate",
+        "NET_WORTH_HISTORY": "Net Worth History",
+        "CASH_FLOW": "Cash Flow (Last 12 Months)",
+        "SANKEY_FLOW": "Income Allocation (Sankey Flow)",
+        "GENERATING_PDF": "Generating PDF...",
+        "CHARTS": {
+            "INCOME": "Income",
+            "EXPENSES": "Expenses",
+            "NET_FLOW": "Net Flow",
+            "NET_WORTH": "Net Worth"
+        },
+        "SANKEY": {
+            "SALARY": "Salary",
+            "FREELANCE": "Freelance",
+            "INCOME": "Income",
+            "HOUSING": "Housing",
+            "FOOD": "Food",
+            "TRANSPORT": "Transport",
+            "SAVINGS": "Savings",
+            "UTILITIES": "Utilities",
+            "EMERGENCY_FUND": "Emergency Fund",
+            "INVESTMENTS": "Investments",
+            "CASH_FLOW": "Cash Flow"
+        }
+    },
+    "TRANSACTIONS": {
+        "TITLE": "Transactions",
+        "SUBTITLE": "Manage your income and expenses",
+        "NEW": "New Transaction",
+        "EDIT": "Edit Transaction",
+        "UNCATEGORIZED": "Uncategorized",
+        "NO_DESCRIPTION": "No Description",
+        "EMPTY_STATE": {
+            "TITLE": "No transactions found",
+            "SUBTITLE": "Try changing filters or add a new transaction."
+        },
+        "FORM": {
+            "RECIPIENT_ACCOUNT": "Recipient Account",
+            "PLACEHOLDER_AMOUNT": "0.00",
+            "PLACEHOLDER_DESCRIPTION": "e.g. Grocery shopping",
+            "PLACEHOLDER_NOTES": "Optional notes...",
+            "CREATE": "Create Transaction"
+        }
+    },
+    "ACCOUNTS": {
+        "TITLE": "Accounts",
+        "SUBTITLE": "Manage your bank accounts, credit cards, and cash wallets.",
+        "NEW": "New Account",
+        "EDIT": "Edit Account",
+        "TABLE": {
+            "TYPE": "Type",
+            "NAME": "Name",
+            "BALANCE": "Balance",
+            "STATUS": "Status"
+        },
+        "STATUS": {
+            "ACTIVE": "Active",
+            "ARCHIVED": "Archived"
+        },
+        "TYPES": {
+            "CHECKING": "Checking",
+            "SAVINGS": "Savings",
+            "CREDIT_CARD": "Credit Card",
+            "CASH": "Cash",
+            "INVESTMENT": "Investment"
+        },
+        "FORM": {
+            "ACCOUNT_NAME": "Account Name",
+            "PLACEHOLDER_NAME": "e.g., Main Checking",
+            "ACCOUNT_TYPE": "Account Type",
+            "CURRENCY": "Currency",
+            "INITIAL_BALANCE": "Initial Balance",
+            "DESCRIPTION": "Description",
+            "CREATE": "Create Account"
+        },
+        "ERRORS": {
+            "NAME_REQUIRED": "Name is required",
+            "TYPE_REQUIRED": "Type is required"
+        },
+        "EMPTY_STATE": {
+            "TITLE": "No accounts found. Create your first account to get started."
+        }
+    },
+    "BUDGETS": {
+        "TITLE": "Budgets",
+        "SUBTITLE": "Track your spending limits",
+        "NEW": "New Budget",
+        "EDIT": "Edit Budget",
+        "SPENT": "Spent",
+        "LIMIT": "Limit",
+        "USED": "used",
+        "EMPTY_STATE": {
+            "TITLE": "No budgets set for this month.",
+            "ACTION": "Create your first budget"
+        },
+        "FORM": {
+            "CATEGORY": "Category",
+            "CATEGORY_REQUIRED": "Category is required",
+            "MONTH": "Month",
+            "YEAR": "Year",
+            "LIMIT_AMOUNT": "Limit Amount",
+            "PLACEHOLDER_AMOUNT": "0.00",
+            "AMOUNT_REQUIRED": "Amount is required",
+            "AMOUNT_MIN": "Amount must be greater than 0",
+            "CREATE": "Create Budget",
+            "UPDATE": "Update"
+        }
+    },
+    "GOALS": {
+        "TITLE": "Goals",
+        "SUBTITLE": "Visualize your dreams",
+        "NEW": "New Goal",
+        "EDIT": "Edit Goal",
+        "DEADLINE": "Deadline",
+        "SAVED": "saved",
+        "OF": "of",
+        "GOAL_REACHED": "Goal Reached!",
+        "EMPTY_STATE": {
+            "TITLE": "Set your first financial goal.",
+            "ACTION": "Create Goal"
+        },
+        "FORM": {
+            "GOAL_NAME": "Goal Name",
+            "PLACEHOLDER_NAME": "e.g. New Car",
+            "NAME_REQUIRED": "Name is required",
+            "TARGET_AMOUNT": "Target Amount",
+            "CURRENT_SAVED": "Current Saved",
+            "DEADLINE_OPTIONAL": "Deadline (Optional)",
+            "MARK_COMPLETED": "Mark as Completed",
+            "CREATE": "Create Goal",
+            "UPDATE": "Update"
+        }
+    },
+    "CATEGORIES": {
+        "TITLE": "Categories",
+        "SUBTITLE": "Manage your income and expense categories",
+        "NEW": "New Category",
+        "EDIT": "Edit Category",
+        "TABS": {
+            "EXPENSES": "Expenses",
+            "INCOME": "Income"
+        },
+        "FORM": {
+            "CATEGORY_NAME": "Category Name",
+            "PLACEHOLDER_NAME": "e.g. Groceries",
+            "NAME_REQUIRED": "Name is required",
+            "TYPE": "Type",
+            "ICON": "Icon",
+            "COLOR": "Color",
+            "PREVIEW": "Preview",
+            "PREVIEW_PLACEHOLDER": "Category Name",
+            "CREATE": "Create Category",
+            "UPDATE": "Update"
+        }
+    },
+    "PROFILE": {
+        "TITLE": "Profile",
+        "SUBTITLE": "Manage your account settings",
+        "PERSONAL_INFO": "Personal Information",
+        "SECURITY": "Security",
+        "FIELDS": {
+            "USERNAME": "Username",
+            "EMAIL": "Email",
+            "FIRST_NAME": "First Name",
+            "LAST_NAME": "Last Name",
+            "PHONE": "Phone Number",
+            "CURRENT_PASSWORD": "Current Password",
+            "NEW_PASSWORD": "New Password",
+            "CONFIRM_PASSWORD": "Confirm New Password"
+        },
+        "BUTTONS": {
+            "SAVING": "Saving...",
+            "CHANGING": "Changing...",
+            "CHANGE_PASSWORD": "Change Password"
+        }
+    },
+    "AUTH": {
+        "LOGIN": {
+            "TITLE": "Login",
+            "USERNAME_EMAIL": "Username or Email",
+            "PASSWORD": "Password",
+            "PLACEHOLDER_USER": "Enter username or email",
+            "PLACEHOLDER_PASS": "Enter password",
+            "SIGNIN": "Sign In",
+            "SIGNING_IN": "Signing In...",
+            "ERROR_USER_REQUIRED": "Username or Email is required",
+            "ERROR_PASS_REQUIRED": "Password is required",
+            "NEED_ACCOUNT": "Need an account? Register"
+        },
+        "REGISTER": {
+            "TITLE": "Create Account",
+            "FIRST_NAME": "First Name",
+            "LAST_NAME": "Last Name",
+            "USERNAME": "Username",
+            "EMAIL": "Email",
+            "PASSWORD": "Password",
+            "PLACEHOLDER_FIRST": "First Name",
+            "PLACEHOLDER_LAST": "Last Name",
+            "PLACEHOLDER_USER": "Choose a username",
+            "PLACEHOLDER_EMAIL": "Enter your email",
+            "PLACEHOLDER_PASS": "Create a password",
+            "CREATE_ACCOUNT": "Create Account",
+            "CREATING": "Creating Account...",
+            "ERROR_USER_REQUIRED": "Username is required",
+            "ERROR_EMAIL_REQUIRED": "Email is required",
+            "ERROR_PASS_REQUIRED": "Password is required",
+            "HAVE_ACCOUNT": "Already have an account? Login"
+        }
+    },
+    "LANDING": {
+        "HERO": {
+            "TITLE": "WealthWise",
+            "SUBTITLE": "Master your money with wisdom. Track expenses, set budgets, and achieve your financial goals.",
+            "LOGIN": "Login",
+            "CTA": "Get Started",
+            "GO_TO_DASHBOARD": "Go to Dashboard"
+        },
+        "FEATURES": {
+            "TRACKING_TITLE": "Track Everything",
+            "TRACKING_DESC": "Log transactions and categorize them to see where your money goes.",
+            "BUDGETS_TITLE": "Set Budgets",
+            "BUDGETS_DESC": "Create monthly budgets and get alerts when you are close to the limit.",
+            "GROWTH_TITLE": "Visualize Growth",
+            "GROWTH_DESC": "See your net worth grow over time with beautiful interactive charts."
+        }
+    }
+}

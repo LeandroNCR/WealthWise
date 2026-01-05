@@ -1,0 +1,333 @@
+{
+    "COMMON": {
+        "APP_NAME": "WealthWise",
+        "LOGIN": "Iniciar Sesión",
+        "REGISTER": "Registrarse",
+        "LOGOUT": "Cerrar Sesión",
+        "DASHBOARD": "Panel Principal",
+        "ACCOUNTS": "Cuentas",
+        "TRANSACTIONS": "Transacciones",
+        "BUDGETS": "Presupuestos",
+        "GOALS": "Objetivos",
+        "REPORTS": "Reportes",
+        "PROFILE": "Perfil",
+        "CATEGORIES": "Categorías",
+        "WELCOME": "Bienvenido, {{name}}",
+        "RETRY": "Reintentar",
+        "ACTIONS": {
+            "EDIT": "Editar",
+            "DELETE": "Eliminar",
+            "CANCEL": "Cancelar",
+            "SAVE": "Guardar",
+            "SAVE_CHANGES": "Guardar Cambios",
+            "CREATE": "Crear",
+            "CLEAR_FILTERS": "Limpiar Filtros",
+            "BACK_TO_HOME": "Volver al Inicio"
+        },
+        "LABELS": {
+            "DATE": "Fecha",
+            "AMOUNT": "Monto",
+            "DESCRIPTION": "Descripción",
+            "NOTES": "Notas",
+            "TYPE": "Tipo",
+            "ACCOUNT": "Cuenta",
+            "CATEGORY": "Categoría",
+            "NAME": "Nombre",
+            "ICON": "Ícono",
+            "ACTIONS": "Acciones",
+            "PROCESSING": "Procesando...",
+            "SYSTEM": "Sistema",
+            "REMAINING": "Restante",
+            "SEARCH": "Buscar",
+            "DATE_RANGE": "Rango de Fechas",
+            "START_DATE": "Fecha inicio",
+            "END_DATE": "Fecha fin"
+        },
+        "TYPES": {
+            "INCOME": "Ingreso",
+            "EXPENSE": "Gasto",
+            "TRANSFER": "Transferencia",
+            "ALL_TYPES": "Todos los Tipos"
+        },
+        "ERRORS": {
+            "REQUIRED": "Requerido",
+            "AMOUNT_REQUIRED": "El monto es requerido",
+            "AMOUNT_MIN": "El monto debe ser mayor a 0",
+            "ACCOUNT_REQUIRED": "La cuenta es requerida",
+            "CATEGORY_REQUIRED": "La categoría es requerida",
+            "DATE_REQUIRED": "La fecha es requerida",
+            "RECIPIENT_REQUIRED": "El destinatario es requerido",
+            "INVALID_CATEGORY": "Categoría inválida para este tipo",
+            "NO_CATEGORIES": "No hay categorías para este tipo",
+            "MIN_LENGTH": "Debe tener al menos {{min}} caracteres",
+            "INVALID_EMAIL": "Correo electrónico inválido",
+            "PASSWORD_MISMATCH": "Las contraseñas no coinciden"
+        },
+        "EMPTY_STATES": {
+            "NO_DATA": "No hay datos disponibles",
+            "NO_DATA_PERIOD": "No hay datos disponibles para el período seleccionado"
+        },
+        "FILTERS": {
+            "TITLE": "Filtros",
+            "ALL_CATEGORIES": "Todas las Categorías",
+            "ALL_ACCOUNTS": "Todas las Cuentas",
+            "SEARCH_PLACEHOLDER": "Descripción o Categoría"
+        }
+    },
+    "DASHBOARD": {
+        "TITLE": "Resumen Financiero",
+        "SUMMARY": {
+            "TOTAL_BALANCE": "Balance Total",
+            "INCOME": "Ingresos",
+            "EXPENSES": "Gastos",
+            "SAVINGS": "Ahorros",
+            "THIS_MONTH": "este mes",
+            "SAVINGS_RATE": "tasa de ahorro"
+        },
+        "CHARTS": {
+            "BALANCE_EVOLUTION": "Evolución del Balance",
+            "TOTAL_BALANCE": "Balance Total",
+            "INCOME_VS_EXPENSES": "Ingresos vs Gastos",
+            "EXPENSE_DISTRIBUTION": "Distribución de Gastos",
+            "MONTHLY_BUDGETS": "Presupuestos Mensuales",
+            "RECENT_TRANSACTIONS": "Transacciones Recientes",
+            "TRANSACTION": "Transacción",
+            "NO_EXPENSE_DATA": "No hay datos de gastos para este período",
+            "NO_BUDGETS": "No hay presupuestos activos este mes",
+            "NO_TRANSACTIONS": "No hay transacciones recientes"
+        }
+    },
+    "REPORTS": {
+        "TITLE": "Reportes Financieros",
+        "SUBTITLE": "Analiza tu salud financiera",
+        "EXPORT_PDF": "Exportar PDF",
+        "TOTAL_INCOME": "Ingresos Totales",
+        "TOTAL_EXPENSES": "Gastos Totales",
+        "NET_SAVED": "Ahorro Neto",
+        "SAVINGS_RATE": "Tasa de Ahorro",
+        "NET_WORTH_HISTORY": "Historial de Patrimonio",
+        "CASH_FLOW": "Flujo de Caja (Últimos 12 Meses)",
+        "SANKEY_FLOW": "Distribución de Ingresos (Sankey)",
+        "GENERATING_PDF": "Generando PDF...",
+        "CHARTS": {
+            "INCOME": "Ingresos",
+            "EXPENSES": "Gastos",
+            "NET_FLOW": "Flujo Neto",
+            "NET_WORTH": "Patrimonio Neto"
+        },
+        "SANKEY": {
+            "SALARY": "Salario",
+            "FREELANCE": "Freelance",
+            "INCOME": "Ingresos",
+            "HOUSING": "Vivienda",
+            "FOOD": "Alimentación",
+            "TRANSPORT": "Transporte",
+            "SAVINGS": "Ahorros",
+            "UTILITIES": "Servicios",
+            "EMERGENCY_FUND": "Fondo de Emergencia",
+            "INVESTMENTS": "Inversiones",
+            "CASH_FLOW": "Flujo de Caja"
+        }
+    },
+    "TRANSACTIONS": {
+        "TITLE": "Transacciones",
+        "SUBTITLE": "Administra tus ingresos y gastos",
+        "NEW": "Nueva Transacción",
+        "EDIT": "Editar Transacción",
+        "UNCATEGORIZED": "Sin Categoría",
+        "NO_DESCRIPTION": "Sin Descripción",
+        "EMPTY_STATE": {
+            "TITLE": "No se encontraron transacciones",
+            "SUBTITLE": "Intenta cambiar los filtros o agrega una nueva transacción."
+        },
+        "FORM": {
+            "RECIPIENT_ACCOUNT": "Cuenta Destino",
+            "PLACEHOLDER_AMOUNT": "0.00",
+            "PLACEHOLDER_DESCRIPTION": "ej. Compras del supermercado",
+            "PLACEHOLDER_NOTES": "Notas opcionales...",
+            "CREATE": "Crear Transacción"
+        }
+    },
+    "ACCOUNTS": {
+        "TITLE": "Cuentas",
+        "SUBTITLE": "Administra tus cuentas bancarias, tarjetas de crédito y efectivo.",
+        "NEW": "Nueva Cuenta",
+        "EDIT": "Editar Cuenta",
+        "TABLE": {
+            "TYPE": "Tipo",
+            "NAME": "Nombre",
+            "BALANCE": "Saldo",
+            "STATUS": "Estado"
+        },
+        "STATUS": {
+            "ACTIVE": "Activa",
+            "ARCHIVED": "Archivada"
+        },
+        "TYPES": {
+            "CHECKING": "Corriente",
+            "SAVINGS": "Ahorro",
+            "CREDIT_CARD": "Tarjeta de Crédito",
+            "CASH": "Efectivo",
+            "INVESTMENT": "Inversión"
+        },
+        "FORM": {
+            "ACCOUNT_NAME": "Nombre de Cuenta",
+            "PLACEHOLDER_NAME": "ej., Cuenta Principal",
+            "ACCOUNT_TYPE": "Tipo de Cuenta",
+            "CURRENCY": "Moneda",
+            "INITIAL_BALANCE": "Saldo Inicial",
+            "DESCRIPTION": "Descripción",
+            "CREATE": "Crear Cuenta"
+        },
+        "ERRORS": {
+            "NAME_REQUIRED": "El nombre es requerido",
+            "TYPE_REQUIRED": "El tipo es requerido"
+        },
+        "EMPTY_STATE": {
+            "TITLE": "No se encontraron cuentas. Crea tu primera cuenta para comenzar."
+        }
+    },
+    "BUDGETS": {
+        "TITLE": "Presupuestos",
+        "SUBTITLE": "Controla tus límites de gasto",
+        "NEW": "Nuevo Presupuesto",
+        "EDIT": "Editar Presupuesto",
+        "SPENT": "Gastado",
+        "LIMIT": "Límite",
+        "USED": "usado",
+        "EMPTY_STATE": {
+            "TITLE": "No hay presupuestos para este mes.",
+            "ACTION": "Crea tu primer presupuesto"
+        },
+        "FORM": {
+            "CATEGORY": "Categoría",
+            "CATEGORY_REQUIRED": "La categoría es requerida",
+            "MONTH": "Mes",
+            "YEAR": "Año",
+            "LIMIT_AMOUNT": "Monto Límite",
+            "PLACEHOLDER_AMOUNT": "0.00",
+            "AMOUNT_REQUIRED": "El monto es requerido",
+            "AMOUNT_MIN": "El monto debe ser mayor a 0",
+            "CREATE": "Crear Presupuesto",
+            "UPDATE": "Actualizar"
+        }
+    },
+    "GOALS": {
+        "TITLE": "Objetivos",
+        "SUBTITLE": "Visualiza tus sueños",
+        "NEW": "Nuevo Objetivo",
+        "EDIT": "Editar Objetivo",
+        "DEADLINE": "Fecha Límite",
+        "SAVED": "ahorrado",
+        "OF": "de",
+        "GOAL_REACHED": "¡Objetivo Alcanzado!",
+        "EMPTY_STATE": {
+            "TITLE": "Establece tu primer objetivo financiero.",
+            "ACTION": "Crear Objetivo"
+        },
+        "FORM": {
+            "GOAL_NAME": "Nombre del Objetivo",
+            "PLACEHOLDER_NAME": "ej. Auto Nuevo",
+            "NAME_REQUIRED": "El nombre es requerido",
+            "TARGET_AMOUNT": "Monto Objetivo",
+            "CURRENT_SAVED": "Ahorro Actual",
+            "DEADLINE_OPTIONAL": "Fecha Límite (Opcional)",
+            "MARK_COMPLETED": "Marcar como Completado",
+            "CREATE": "Crear Objetivo",
+            "UPDATE": "Actualizar"
+        }
+    },
+    "CATEGORIES": {
+        "TITLE": "Categorías",
+        "SUBTITLE": "Administra tus categorías de ingresos y gastos",
+        "NEW": "Nueva Categoría",
+        "EDIT": "Editar Categoría",
+        "TABS": {
+            "EXPENSES": "Gastos",
+            "INCOME": "Ingresos"
+        },
+        "FORM": {
+            "CATEGORY_NAME": "Nombre de Categoría",
+            "PLACEHOLDER_NAME": "ej. Comestibles",
+            "NAME_REQUIRED": "El nombre es requerido",
+            "TYPE": "Tipo",
+            "ICON": "Ícono",
+            "COLOR": "Color",
+            "PREVIEW": "Vista Previa",
+            "PREVIEW_PLACEHOLDER": "Nombre de Categoría",
+            "CREATE": "Crear Categoría",
+            "UPDATE": "Actualizar"
+        }
+    },
+    "PROFILE": {
+        "TITLE": "Perfil",
+        "SUBTITLE": "Administra la configuración de tu cuenta",
+        "PERSONAL_INFO": "Información Personal",
+        "SECURITY": "Seguridad",
+        "FIELDS": {
+            "USERNAME": "Usuario",
+            "EMAIL": "Correo Electrónico",
+            "FIRST_NAME": "Nombre",
+            "LAST_NAME": "Apellido",
+            "PHONE": "Teléfono",
+            "CURRENT_PASSWORD": "Contraseña Actual",
+            "NEW_PASSWORD": "Nueva Contraseña",
+            "CONFIRM_PASSWORD": "Confirmar Nueva Contraseña"
+        },
+        "BUTTONS": {
+            "SAVING": "Guardando...",
+            "CHANGING": "Cambiando...",
+            "CHANGE_PASSWORD": "Cambiar Contraseña"
+        }
+    },
+    "AUTH": {
+        "LOGIN": {
+            "TITLE": "Iniciar Sesión",
+            "USERNAME_EMAIL": "Usuario o Correo",
+            "PASSWORD": "Contraseña",
+            "PLACEHOLDER_USER": "Ingresa usuario o correo",
+            "PLACEHOLDER_PASS": "Ingresa contraseña",
+            "SIGNIN": "Ingresar",
+            "SIGNING_IN": "Ingresando...",
+            "ERROR_USER_REQUIRED": "El usuario o correo es requerido",
+            "ERROR_PASS_REQUIRED": "La contraseña es requerida",
+            "NEED_ACCOUNT": "¿Necesitas una cuenta? Regístrate"
+        },
+        "REGISTER": {
+            "TITLE": "Crear Cuenta",
+            "FIRST_NAME": "Nombre",
+            "LAST_NAME": "Apellido",
+            "USERNAME": "Usuario",
+            "EMAIL": "Correo Electrónico",
+            "PASSWORD": "Contraseña",
+            "PLACEHOLDER_FIRST": "Nombre",
+            "PLACEHOLDER_LAST": "Apellido",
+            "PLACEHOLDER_USER": "Elige un nombre de usuario",
+            "PLACEHOLDER_EMAIL": "Ingresa tu correo",
+            "PLACEHOLDER_PASS": "Crea una contraseña",
+            "CREATE_ACCOUNT": "Crear Cuenta",
+            "CREATING": "Creando Cuenta...",
+            "ERROR_USER_REQUIRED": "El usuario es requerido",
+            "ERROR_EMAIL_REQUIRED": "El correo es requerido",
+            "ERROR_PASS_REQUIRED": "La contraseña es requerida",
+            "HAVE_ACCOUNT": "¿Ya tienes cuenta? Inicia Sesión"
+        }
+    },
+    "LANDING": {
+        "HERO": {
+            "TITLE": "WealthWise",
+            "SUBTITLE": "Domina tu dinero con sabiduría. Registra gastos, establece presupuestos y alcanza tus metas financieras.",
+            "LOGIN": "Iniciar Sesión",
+            "CTA": "Empezar Ahora",
+            "GO_TO_DASHBOARD": "Ir al Panel"
+        },
+        "FEATURES": {
+            "TRACKING_TITLE": "Rastrea Todo",
+            "TRACKING_DESC": "Registra transacciones y categorízalas para ver a dónde va tu dinero.",
+            "BUDGETS_TITLE": "Establece Presupuestos",
+            "BUDGETS_DESC": "Crea presupuestos mensuales y recibe alertas cuando te acerques al límite.",
+            "GROWTH_TITLE": "Visualiza el Crecimiento",
+            "GROWTH_DESC": "Mira cómo crece tu patrimonio neto con hermosos gráficos interactivos."
+        }
+    }
+}

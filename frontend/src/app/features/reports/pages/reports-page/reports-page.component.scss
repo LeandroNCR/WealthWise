@@ -1,0 +1,58 @@
+mat-card {
+    transition: transform 0.2s;
+}
+
+.export-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 99999; // Above all UI elements including sidebar
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px); // Blur any visible background
+}
+
+.export-overlay-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 3rem;
+    border-radius: 12px;
+}
+
+.export-message {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+// Dark theme overlay (bound from component state)
+.overlay-dark {
+    background: #1e1e1e;
+
+    .export-overlay-content {
+        background: #2d2d2d;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .export-message {
+        color: #ffffff;
+    }
+}
+
+// Light theme overlay (bound from component state)
+.overlay-light {
+    background: #f5f5f5;
+
+    .export-overlay-content {
+        background: white;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .export-message {
+        color: #333;
+    }
+}

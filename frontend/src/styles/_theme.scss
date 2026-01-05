@@ -1,0 +1,47 @@
+@use '@angular/material' as mat;
+
+// Define palettes
+$primary: mat.define-palette(mat.$indigo-palette);
+$accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+$warn: mat.define-palette(mat.$red-palette);
+
+// Light theme
+$light-theme: mat.define-light-theme((color: (primary: $primary,
+                accent: $accent,
+                warn: $warn,
+            )));
+
+// Dark theme
+$dark-theme: mat.define-dark-theme((color: (primary: $primary,
+                accent: $accent,
+                warn: $warn,
+            )));
+
+// Mixin to apply the full theme (use for primary theme only)
+@mixin apply-theme($theme) {
+    @include mat.all-component-themes($theme);
+
+    // Add custom theme logic here if needed
+    $config: mat.get-color-config($theme);
+    $background: map-get($config, background);
+    $foreground: map-get($config, foreground);
+
+    body {
+        background-color: mat.get-color-from-palette($background, background);
+        color: mat.get-color-from-palette($foreground, text);
+    }
+}
+
+// Mixin to apply only color changes (use for alternative themes to avoid duplicate density styles)
+@mixin apply-theme-colors($theme) {
+    @include mat.all-component-colors($theme);
+
+    $config: mat.get-color-config($theme);
+    $background: map-get($config, background);
+    $foreground: map-get($config, foreground);
+
+    body {
+        background-color: mat.get-color-from-palette($background, background);
+        color: mat.get-color-from-palette($foreground, text);
+    }
+}

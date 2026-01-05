@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>{{ (isEditMode ? 'GOALS.EDIT' : 'GOALS.NEW') | translate }}</h2>
+<mat-dialog-content>
+    <form [formGroup]="form" class="flex flex-col gap-4 py-4">
+
+        <mat-form-field appearance="outline">
+            <mat-label>{{ 'GOALS.FORM.GOAL_NAME' | translate }}</mat-label>
+            <input matInput formControlName="name" [placeholder]="'GOALS.FORM.PLACEHOLDER_NAME' | translate">
+            <mat-error *ngIf="form.get('name')?.hasError('required')">{{ 'GOALS.FORM.NAME_REQUIRED' | translate
+                }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>{{ 'COMMON.LABELS.DESCRIPTION' | translate }}</mat-label>
+            <textarea matInput formControlName="description" rows="2"></textarea>
+        </mat-form-field>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+            <mat-form-field appearance="outline" class="flex-1">
+                <mat-label>{{ 'GOALS.FORM.TARGET_AMOUNT' | translate }}</mat-label>
+                <input matInput type="number" formControlName="targetAmount">
+                <mat-error *ngIf="form.get('targetAmount')?.hasError('required')">{{ 'COMMON.ERRORS.REQUIRED' |
+                    translate }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="flex-1">
+                <mat-label>{{ 'GOALS.FORM.CURRENT_SAVED' | translate }}</mat-label>
+                <input matInput type="number" formControlName="currentAmount">
+            </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+            <mat-label>{{ 'GOALS.FORM.DEADLINE_OPTIONAL' | translate }}</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="deadline">
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <div *ngIf="isEditMode">
+            <mat-checkbox formControlName="isCompleted" color="primary">{{ 'GOALS.FORM.MARK_COMPLETED' | translate
+                }}</mat-checkbox>
+        </div>
+
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">{{ 'COMMON.ACTIONS.CANCEL' | translate }}</button>
+    <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="onSubmit()">{{ (isEditMode ?
+        'GOALS.FORM.UPDATE' : 'GOALS.FORM.CREATE') | translate }}</button>
+</mat-dialog-actions>

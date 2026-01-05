@@ -1,0 +1,61 @@
+<div class="container mx-auto p-4" #reportContent>
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+        <app-page-header title="{{ 'REPORTS.TITLE' | translate }}" subtitle="{{ 'REPORTS.SUBTITLE' | translate }}"
+            class="mb-0">
+        </app-page-header>
+        <div data-html2canvas-ignore="true" class="hidden sm:block">
+            <button mat-raised-button color="primary" (click)="exportPdf()" [disabled]="!summary">
+                <mat-icon>picture_as_pdf</mat-icon>
+                <span class="hidden sm:inline ml-1">{{ 'REPORTS.EXPORT_PDF' | translate }}</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6" *ngIf="summary">
+        <mat-card class="p-3 md:p-4 bg-green-50">
+            <div class="text-xs md:text-sm text-gray-500">{{ 'REPORTS.TOTAL_INCOME' | translate }}</div>
+            <div class="text-lg md:text-2xl font-bold text-green-700">{{ summary.totalIncome | dynamicCurrency }}</div>
+        </mat-card>
+        <mat-card class="p-3 md:p-4 bg-red-50">
+            <div class="text-xs md:text-sm text-gray-500">{{ 'REPORTS.TOTAL_EXPENSES' | translate }}</div>
+            <div class="text-lg md:text-2xl font-bold text-red-700">{{ summary.totalExpenses | dynamicCurrency }}</div>
+        </mat-card>
+        <mat-card class="p-3 md:p-4 bg-blue-50">
+            <div class="text-xs md:text-sm text-gray-500">{{ 'REPORTS.NET_SAVED' | translate }}</div>
+            <div class="text-lg md:text-2xl font-bold text-blue-700">{{ summary.totalSaved | dynamicCurrency }}</div>
+        </mat-card>
+        <mat-card class="p-3 md:p-4 bg-purple-50">
+            <div class="text-xs md:text-sm text-gray-500">{{ 'REPORTS.SAVINGS_RATE' | translate }}</div>
+            <div class="text-lg md:text-2xl font-bold text-purple-700">{{ summary.savingsRate | number:'1.1-1' }}%</div>
+        </mat-card>
+    </div>
+
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>{{ 'REPORTS.NET_WORTH_HISTORY' | translate }}</mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="pt-4">
+                <app-net-worth-chart [months]="12"></app-net-worth-chart>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>{{ 'REPORTS.CASH_FLOW' | translate }}</mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="pt-4">
+                <app-cash-flow-chart [months]="12"></app-cash-flow-chart>
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <mat-card class="mt-6">
+        <mat-card-header>
+            <mat-card-title>{{ 'REPORTS.SANKEY_FLOW' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="pt-4">
+            <app-cash-flow-sankey></app-cash-flow-sankey>
+        </mat-card-content>
+    </mat-card>
+</div>
